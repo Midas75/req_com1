@@ -3,7 +3,7 @@ from app.models import Document, RequirementTree, ValidationResult
 
 history_bp = Blueprint('history', __name__)
 
-@history_bp.route('/documents', methods=['GET'])
+@history_bp.route('/api/documents', methods=['GET'])
 def get_documents():
     """获取所有文档列表"""
     documents = Document.query.all()
@@ -18,7 +18,7 @@ def get_documents():
         })
     return jsonify({'documents': result})
 
-@history_bp.route('/document/<doc_id>', methods=['GET'])
+@history_bp.route('/api/document/<doc_id>', methods=['GET'])
 def get_document_detail(doc_id):
     """获取单个文档详情"""
     document = Document.query.filter_by(id=doc_id).first()

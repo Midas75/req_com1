@@ -7,9 +7,8 @@ from docx import Document
 
 parse_bp = Blueprint('parse', __name__)
 
-@parse_bp.route('/parse', methods=['POST'])
-def parse_document():
-    doc_id = request.json.get('doc_id')
+@parse_bp.route('/api/parse/<doc_id>', methods=['GET'])
+def parse_document(doc_id:str):
     if not doc_id:
         return jsonify({'error': 'doc_id is required'}), 400
     

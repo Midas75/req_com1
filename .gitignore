@@ -28,11 +28,11 @@ ehthumbs.db
 Thumbs.db
 
 # Flask
-instance/
+# instance/
 *.db
 
 # Uploads
-uploads/
+# uploads/
 
 # Logs
 logs/

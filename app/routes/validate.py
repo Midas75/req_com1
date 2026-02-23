@@ -7,7 +7,7 @@ import json
 
 validate_bp = Blueprint('validate', __name__)
 
-@validate_bp.route('/validate', methods=['POST'])
+@validate_bp.route('/api/validate', methods=['POST'])
 def validate_requirements():
     doc_id = request.json.get('doc_id')
     if not doc_id:
@@ -53,7 +53,25 @@ def validate_requirements():
     db.session.commit()
     
     return jsonify({'validation_results': validation_results})
+@validate_bp.route('/api/validate/<doc_id>', methods=['GET'])
+def query_validate_result(doc_id):
+    if not doc_id:
+        return jsonify({'error': 'doc_id is required'}), 400
 
+    # 取该 doc_id 最新一条验证记录（按自增 id 倒序）
+    result = ValidationResult.query \
+        .filter_by(doc_id=doc_id) \
+        .order_by(ValidationResult.id.desc()) \
+        .first()
+
+    if result is None:
+        return jsonify({'error': 'Validation result not found'}), 404
+
+    return jsonify({
+        'doc_id': result.doc_id,
+        'validation_results': result.result_json,
+        'model_used': result.model_used
+    }), 200
 def load_rules(appendix):
     """加载附录规则，构建规则树"""
     if appendix == 'appendix_j':
