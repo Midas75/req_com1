@@ -1,0 +1,1 @@
+docker run -itd -p 5000:5000 --name rc --restart always rc:v1
